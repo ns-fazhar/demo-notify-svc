@@ -51,6 +51,11 @@ def deliver_webhook(payload):
     return requests.post(WEBHOOK_URL, json=payload, timeout=5)
 
 
+def format_sms_channel(payload):
+    """Build an SMS notification payload (demo PR change)."""
+    return {"channel": "sms", "to": payload.get("phone"), "body": payload.get("message", "")}
+
+
 @app.route("/api/notify", methods=["POST"])
 def notify():
     payload = request.get_json() or {}
